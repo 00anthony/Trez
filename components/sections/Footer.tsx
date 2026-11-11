@@ -8,6 +8,16 @@ import { getServiceContent } from "../../lib/audience";
 
 const year = new Date().getFullYear();
 
+// Concrete is grouped under its own overview page; the other core trades link directly.
+const footerServiceLinks = [
+  { label: "Concrete", href: "/services/concrete" },
+  ...["drywall", "interior-flooring", "painting", "underground-water-and-sewer"].flatMap((slug) => {
+    const service = services.find((s) => s.slug === slug);
+    return service ? [{ label: getServiceContent(service).name, href: `/services/${slug}` }] : [];
+  }),
+  { label: "All Services", href: "/services" },
+];
+
 export default function Footer() {
   return (
     <footer className="relative border-t border-charcoal-2 bg-charcoal pt-20 pb-28 md:pb-16">
@@ -27,7 +37,7 @@ export default function Footer() {
 
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-concrete/55">
-              Premium general contracting for {siteConfig.serviceArea}.
+              Premium construction company for {siteConfig.serviceArea}.
             </p>
             <div className="mt-6 flex gap-3">
               <a
@@ -62,10 +72,10 @@ export default function Footer() {
               Services
             </h4>
             <ul className="mt-5 space-y-2.5">
-              {services.slice(0, 6).map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/services/${s.slug}`} className="text-sm text-concrete/65 hover:text-concrete">
-                    {getServiceContent(s).name}
+              {footerServiceLinks.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-sm text-concrete/65 hover:text-concrete">
+                    {l.label}
                   </Link>
                 </li>
               ))}

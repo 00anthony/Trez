@@ -7,7 +7,7 @@ import Footer from "../../components/sections/Footer";
 import AudienceHero from "../../components/audience/AudienceHero";
 import { ProjectsFilterProvider } from "../../lib/projects-filter-context";
 import { audiences } from "../../lib/data";
-import { isServiceAudience } from "../../lib/audience";
+import { audienceUsesBids, isServiceAudience } from "../../lib/audience";
 import { siteConfig } from "../../lib/site-config";
 
 type Params = { audience: string };
@@ -31,8 +31,8 @@ export async function generateMetadata({
   if (!audience) return {};
 
   return {
-    title: audience.copy?.heroHeadline ?? audience.name,
-    description: audience.copy?.heroDescription,
+    title: audience.seo?.title ?? audience.copy?.heroHeadline ?? audience.name,
+    description: audience.seo?.description ?? audience.copy?.heroDescription,
     alternates: { canonical: `/${audience.slug}` },
   };
 }
@@ -52,7 +52,9 @@ export default async function AudiencePage({ params }: { params: Promise<Params>
         <ProjectsFilterProvider>
           <Services lockedAudience={audience.slug} />
         </ProjectsFilterProvider>
-        <Contact />
+        <Contact
+          context={{ sourcePage: "audience", requestType: audienceUsesBids(audience.slug) ? "bid" : undefined }}
+        />
       </main>
       <Footer />
     </>

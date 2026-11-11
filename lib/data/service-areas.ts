@@ -24,14 +24,14 @@ export const serviceAreas: ServiceArea[] = [
     slug: "buda",
     name: "Buda",
     state: "TX",
-    shortDescription: "Foundation repair, driveways, and new-build construction for Buda homeowners.",
+    shortDescription: "Our home base — foundation repair, driveways, and new-build construction for Buda homeowners.",
     description:
       "Buda's rapid residential growth means a lot of newer slabs settling into clay soil for the first time, alongside older homes finally due for driveway, foundation, or interior work. We handle both — new-build foundations for growing subdivisions and repair work for established homes fighting seasonal ground movement.",
     relatedServices: ["foundations", "concrete-repair", "driveways", "slabs"],
     localCopy: {
       headline: "Construction Company in Buda, Texas",
       intro:
-        "Buda sits squarely on expansive Central Texas clay, which is exactly why we engineer every foundation and slab for soil movement first, finish second.",
+        "Buda is our home base, and it sits squarely on expansive Central Texas clay, which is exactly why we engineer every foundation and slab for soil movement first, finish second.",
       notes: [
         "New-build foundation work for growing subdivisions",
         "Foundation repair for homes on shifting clay",

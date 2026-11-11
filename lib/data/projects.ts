@@ -14,7 +14,6 @@ export const projects: Project[] = [
     sqft: "2,400 sq ft",
     description:
       "A cracked asphalt driveway replaced with a stamped, ashlar-slate pattern motor court sized for a three-car motor court and turnaround.",
-    review: { quote: "A true blessing, I actually could not believe the transformation. More than impressed and would definitely recommend Trez to anyone I know.", author: "M. Alvarado" },
     tags: ["Stamped", "Reinforced Base", "3-Car"],
     featured: true,
     beforeLabel: "Cracked asphalt, poor drainage",
@@ -34,7 +33,6 @@ export const projects: Project[] = [
     sqft: "1,850 sq ft",
     description:
       "Cool-touch knockdown finish pool deck with a cantilevered edge and integrated drainage, built for bare feet in August.",
-    review: { quote: "Doesn't burn your feet at 2pm in July. That alone was worth it.", author: "T. Whitfield" },
     tags: ["Cool-Touch Finish", "Drainage System"],
     featured: true,
     beforeLabel: "Bare dirt & failing pavers",
@@ -90,7 +88,6 @@ export const projects: Project[] = [
     completed: "February 2026",
     description:
       "Mudjacking and structural crack injection to correct settlement caused by expansive clay soil beneath a 1990s foundation.",
-    review: { quote: "Doors close properly again for the first time in years.", author: "D. Nguyen" },
     tags: ["Mudjacking", "Crack Injection"],
     featured: true,
     beforeLabel: "2 in. settlement, active cracking",
@@ -164,10 +161,6 @@ export const projects: Project[] = [
     sqft: "960 sq ft",
     description:
       "Installed a reinforced monolithic concrete slab for a detached two-car garage, including proper grading, compaction, rebar reinforcement, and control joints for long-term durability.",
-    review: {
-      quote: "The crew was professional from start to finish, and the slab came out perfectly level.",
-      author: "J. Ramirez",
-    },
     tags: ["Garage Slab", "Rebar Reinforced", "Monolithic"],
     featured: true,
     beforeLabel: "Uneven dirt pad",
@@ -187,10 +180,6 @@ export const projects: Project[] = [
     sqft: "340 sq ft",
     description:
       "Replaced an aging front entry with a clean brushed concrete patio, creating a more welcoming entrance while improving drainage and expanding the usable outdoor space.",
-    review: {
-      quote: "It completely transformed the front of our home. We couldn't be happier.",
-      author: "S. Hernandez",
-    },
     tags: ["Brushed Finish", "Front Entry", "Residential"],
     beforeLabel: "Worn and cracked entry",
     afterLabel: "Expanded brushed concrete patio",

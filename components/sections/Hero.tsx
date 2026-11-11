@@ -78,18 +78,21 @@ export default function Hero() {
             {siteConfig.geo.coordLabel}
           </Eyebrow>
 
-          <h1 className="max-w-4xl font-display text-[15vw] leading-[0.9] font-extrabold uppercase tracking-tight text-concrete text-balance sm:text-[9vw] md:text-[6.4vw] lg:text-[5.6rem]">
-            Built with Purpose.
-            <br />
-            Finished with <span className="text-oxblood-light ">Quality.</span>
+          <h1 className="max-w-5xl font-display text-[9.5vw] leading-[0.95] font-extrabold uppercase tracking-tight text-concrete text-balance sm:text-[6.5vw] md:text-[5vw] lg:text-[4.25rem]">
+            Residential &amp; Commercial Concrete, Drywall &amp; Flooring in Austin, TX
           </h1>
 
-          <p className="mt-7 max-w-xl text-base leading-relaxed text-concrete/75 md:text-lg">
-            Trez Construction Group is a Central Texas construction company
-            and concrete contractor handling drywall installation, flooring
-            installation, and wet utilities installation for homes and
-            commercial spaces — backed by a crew that shows up, stays on
-            schedule, and stands behind the work.
+          <p className="mt-5 font-display text-2xl font-bold uppercase tracking-tight text-concrete/90 md:text-3xl">
+            Built with Purpose.{" "}
+            <span className="text-oxblood-light">Finished with Quality.</span>
+          </p>
+
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-concrete/75 md:text-lg">
+            Trez Construction Group is based in Buda, Texas, serving the
+            Greater Austin area and surrounding Central Texas communities. We
+            provide residential and commercial concrete, drywall, painting,
+            and flooring services for homeowners, general contractors,
+            property managers, and businesses.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">

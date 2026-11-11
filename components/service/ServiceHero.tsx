@@ -6,15 +6,18 @@ import Eyebrow from "../ui/Eyebrow";
 import Button from "../ui/Button";
 import Breadcrumbs from "../ui/Breadcrumbs";
 import type { ServiceContent } from "../../lib/types";
+import { ESTIMATE_CTA_LABEL } from "../../lib/audience";
 
 export default function ServiceHero({
   content,
   hasRelatedProjects,
   breadcrumbs,
+  ctaLabel = ESTIMATE_CTA_LABEL,
 }: {
   content: ServiceContent;
   hasRelatedProjects: boolean;
   breadcrumbs: { label: string; href?: string }[];
+  ctaLabel?: string;
 }) {
   return (
     <section className="relative overflow-hidden bg-ink pt-36 pb-20 md:pb-28">
@@ -55,7 +58,7 @@ export default function ServiceHero({
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Button href="#contact" variant="primary">
-              Get Free Estimate
+              {ctaLabel}
             </Button>
             {hasRelatedProjects && (
               <Button href="#related-projects" variant="secondary" icon={false}>

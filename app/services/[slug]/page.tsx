@@ -6,7 +6,7 @@ import Footer from "../../../components/sections/Footer";
 import ServiceHero from "../../../components/service/ServiceHero";
 import ServiceOverview from "../../../components/service/ServiceOverview";
 import RelatedProjects from "../../../components/service/RelatedProjects";
-import { services, getProjectsByService } from "../../../lib/data";
+import { services, concreteServiceSlugs, getProjectsByService } from "../../../lib/data";
 import { getServiceContent } from "../../../lib/audience";
 import { siteConfig } from "../../../lib/site-config";
 import { breadcrumbJsonLd, serviceJsonLd } from "../../../lib/structured-data";
@@ -52,10 +52,12 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   const content = getServiceContent(service);
   const relatedProjects = getProjectsByService(service.slug);
   const path = `/services/${service.slug}`;
+  const isConcrete = concreteServiceSlugs.includes(service.slug);
   const jsonLd = [
     breadcrumbJsonLd([
       { name: "Home", path: "/" },
       { name: "Services", path: "/services" },
+      ...(isConcrete ? [{ name: "Concrete", path: "/services/concrete" }] : []),
       { name: content.name, path },
     ]),
     serviceJsonLd(content, path),
@@ -75,6 +77,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           breadcrumbs={[
             { label: "Home", href: "/" },
             { label: "Services", href: "/services" },
+            ...(isConcrete ? [{ label: "Concrete", href: "/services/concrete" }] : []),
             { label: content.name },
           ]}
         />

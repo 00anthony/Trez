@@ -46,15 +46,23 @@ export async function POST(req: NextRequest) {
   // service-area page. Absent entirely on the homepage form.
   const sourcePage = String(formData.get("sourcePage") || "").trim();
   const location = String(formData.get("location") || "").trim();
+  const requestType = formData.get("requestType") === "bid" ? "bid" : "estimate";
   const sourcePageLabels: Record<string, string> = {
     service: "Service Page",
     "service-area": "Service Area Page",
+    audience: "Audience Page",
     "audience-service": "Audience Service Page",
     project: "Project Page",
   };
-  const source = sourcePage
-    ? [sourcePageLabels[sourcePage] ?? sourcePage, location].filter(Boolean).join(" — ")
-    : undefined;
+  // Bid requests are flagged at the front of the source so they stand out in
+  // the lead sheet's existing "source" column (no new column needed).
+  const source =
+    [
+      requestType === "bid" ? "BID REQUEST" : "",
+      sourcePage ? [sourcePageLabels[sourcePage] ?? sourcePage, location].filter(Boolean).join(" — ") : "",
+    ]
+      .filter(Boolean)
+      .join(" · ") || undefined;
 
   if (!name || !phone || !email || !service) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
@@ -82,7 +90,7 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  const lead = { name, phone, email, service, message, photoCount: photoEntries.length, source };
+  const lead = { name, phone, email, service, message, photoCount: photoEntries.length, source, requestType } as const;
 
   // ---- Build email attachments ---------------------------------------
   const attachments = await Promise.all(

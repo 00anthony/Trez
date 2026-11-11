@@ -64,9 +64,14 @@ export default function Testimonials() {
           
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Mobile: horizontal swipe row (next card peeks in); sm+: grid */}
+        <div className="-mx-6 mt-14 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
           {testimonials.map((t, i) => (
-            <Reveal key={t.author} delay={(i % 3) * 0.08} className="border border-charcoal-2 bg-charcoal/60 p-6">
+            <Reveal
+              key={t.author}
+              delay={(i % 3) * 0.08}
+              className="w-[85%] shrink-0 snap-start border border-charcoal-2 bg-charcoal/60 p-6 sm:w-auto"
+            >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-charcoal-2 font-display text-sm font-semibold text-concrete">
@@ -78,7 +83,7 @@ export default function Testimonials() {
                   <div>
                     <p className="text-sm font-medium text-concrete">{t.author}</p>
                     <p className="font-mono text-[10px] tracking-[0.06em] text-steel uppercase">
-                      {t.location} · {t.date}
+                      {[t.service, t.location, t.date].filter(Boolean).join(" · ")}
                     </p>
                   </div>
                 </div>

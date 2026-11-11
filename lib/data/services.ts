@@ -1,4 +1,4 @@
-import type { Service } from "../types";
+import type { Service, ServiceContent } from "../types";
 
 export const services: Service[] = [
   {
@@ -246,9 +246,9 @@ export const services: Service[] = [
         bullets: ["Hang, tape, float & texture", "Patch & repair for existing walls", "Level 4/5 finish available"],
         image: "/services/drywall-residential.jpg",
         seo: {
-          title: "Drywall Installation & Repair",
+          title: "Drywall Installation & Repair in Austin, TX",
           description:
-            "Drywall installation and repair across Central Texas — hanging, taping, texturing, and finishing for additions, remodels, and commercial build-outs.",
+            "Drywall installation and repair in Austin and across Central Texas — hanging, taping, texturing, and finishing for additions, remodels, and commercial build-outs.",
         },
       },
       residential: {
@@ -282,9 +282,9 @@ export const services: Service[] = [
         bullets: ["Tile, vinyl & wood installation", "Subfloor prep & leveling", "Coordinated with remodel timelines"],
         image: "/services/flooring-residential.jpg",
         seo: {
-          title: "Flooring Installation — Tile, Vinyl & Wood",
+          title: "Residential & Commercial Flooring in Austin, TX",
           description:
-            "Flooring installation across Central Texas — tile, luxury vinyl, and wood flooring installed from subfloor to finish for homes and commercial spaces.",
+            "Residential and commercial flooring installation in Austin and across Central Texas — tile, luxury vinyl, and wood flooring installed from subfloor to finish for homes and commercial spaces.",
         },
       },
       residential: {
@@ -302,6 +302,38 @@ export const services: Service[] = [
           "Commercial-grade tile and vinyl flooring installation for tenant finish-out and retail build-outs, installed on schedule with the rest of the build.",
         bullets: ["Commercial-grade tile & vinyl", "Subfloor prep & leveling", "Scheduled around tenant finish-out"],
         image: "/services/flooring-commercial.jpg",
+      },
+    },
+  },
+  {
+    slug: "painting",
+    audiences: ["residential", "commercial"],
+    content: {
+      default: {
+        name: "Painting",
+        short: "Walls, ceilings, and trim painted clean and finished right.",
+        description:
+          "Painting for homes and commercial spaces — surface prep, priming, and finish coats — on its own or as the final step after our drywall and remodel work.",
+        bullets: ["Surface prep, patching & priming", "Walls, ceilings & trim", "Coordinated with drywall & remodel work"],
+        seo: {
+          title: "Painting Services in Austin, TX",
+          description:
+            "Residential and commercial painting in Austin and across Central Texas — surface prep, priming, and clean finish coats for walls, ceilings, and trim.",
+        },
+      },
+      residential: {
+        name: "Residential Painting",
+        short: "Interior painting for remodels, additions, and refreshes.",
+        description:
+          "Painting for homeowners — from a single room refresh to a whole-home repaint after a remodel — with careful prep and protection of your floors and furnishings.",
+        bullets: ["Surface prep, patching & priming", "Walls, ceilings & trim", "Furniture & floor protection"],
+      },
+      commercial: {
+        name: "Commercial Painting",
+        short: "Painting for tenant finish-out and commercial spaces.",
+        description:
+          "Commercial painting for tenant finish-out, office, and retail spaces, scheduled to keep your project on the general contractor's timeline or around business hours.",
+        bullets: ["Tenant finish-out painting", "Scheduled around business operations", "Coordinated with drywall & flooring trades"],
       },
     },
   },
@@ -338,3 +370,27 @@ export const services: Service[] = [
   },
 
 ];
+
+/** Services grouped under the /services/concrete overview page. */
+export const concreteServiceSlugs = ["driveways", "patios", "sidewalks", "foundations", "slabs", "concrete-repair"];
+
+/** Copy for the /services/concrete overview page (not a service of its own). */
+export const concreteOverview: ServiceContent = {
+  name: "Concrete",
+  short: "Driveways, patios, sidewalks, foundations, slabs, and concrete repair.",
+  description:
+    "Driveways, patios, sidewalks, foundations, slabs, and concrete repair for homes and businesses across Austin, Buda, and Central Texas.",
+  longDescription:
+    "Trez Construction Group is a concrete contractor based in Buda, serving Austin and the surrounding Central Texas area. We pour driveways, patios, sidewalks, foundations, and slabs, and repair existing concrete for homeowners, general contractors, property managers, and businesses. Central Texas sits on expansive clay soil that swells and shrinks with moisture — the leading cause of premature cracking — so every pour starts with base prep, reinforcement, and control joints planned for that movement, and every job starts with a written, itemized estimate.",
+  bullets: [
+    "Residential & commercial concrete",
+    "Base prep & reinforcement engineered for Texas clay",
+    "Driveways, patios, foundations, slabs & repair",
+    "Written, itemized estimates",
+  ],
+  seo: {
+    title: "Concrete Contractor in Austin, TX",
+    description:
+      "Concrete contractor in Austin, TX — driveways, patios, sidewalks, foundations, slabs, and concrete repair for homes and commercial properties. Based in Buda, serving Central Texas.",
+  },
+};

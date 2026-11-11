@@ -86,6 +86,12 @@ export type Audience = {
   name: string;
   /** Audience-specific routes/content only render when this is true AND siteConfig.features.audienceRoutes is true. */
   enabled?: boolean;
+  /** Swaps "Get Free Estimate" CTAs for "Invite Us to Bid" on this audience's pages and tags form leads as bid requests. */
+  bidRequests?: boolean;
+  seo?: {
+    title?: string;
+    description?: string;
+  };
   copy?: {
     heroHeadline?: string;
     heroDescription?: string;

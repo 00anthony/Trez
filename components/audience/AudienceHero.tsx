@@ -7,6 +7,7 @@ import Button from "../ui/Button";
 import Breadcrumbs from "../ui/Breadcrumbs";
 import { getHeroVideo } from "../../lib/media";
 import type { Audience } from "../../lib/types";
+import { BID_CTA_LABEL, ESTIMATE_CTA_LABEL } from "../../lib/audience";
 
 export default function AudienceHero({ audience }: { audience: Audience }) {
   return (
@@ -50,7 +51,7 @@ export default function AudienceHero({ audience }: { audience: Audience }) {
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Button href="#contact" variant="primary">
-              Get Free Estimate
+              {audience.bidRequests ? BID_CTA_LABEL : ESTIMATE_CTA_LABEL}
             </Button>
             <Button href="#services" variant="secondary" icon={false}>
               View Services

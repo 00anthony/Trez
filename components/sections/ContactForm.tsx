@@ -4,7 +4,7 @@ import { useRef, useState, FormEvent } from "react";
 import { UploadCloud, X, ImageIcon, CheckCircle2 } from "lucide-react";
 import Button from "../../components/ui/Button";
 import { services } from "../../lib/data";
-import { getServiceContent } from "../../lib/audience";
+import { BID_CTA_LABEL, getServiceContent } from "../../lib/audience";
 
 const MAX_PHOTOS = 2;
 const MAX_SIZE_MB = 5;
@@ -13,9 +13,11 @@ const MAX_SIZE_BYTES = MAX_SIZE_MB * 1024 * 1024;
 type Status = "idle" | "submitting" | "success" | "error";
 
 export type ContactFormContext = {
-  sourcePage: "service" | "service-area" | "audience-service" | "project";
+  sourcePage: "service" | "service-area" | "audience" | "audience-service" | "project";
   service?: string;
   location?: string;
+  /** "bid" tags the lead as a bid request (commercial pages) and relabels the submit button. */
+  requestType?: "bid";
 };
 
 export default function ContactForm({
@@ -221,6 +223,7 @@ export default function ContactForm({
 
       {context?.sourcePage && <input type="hidden" name="sourcePage" value={context.sourcePage} />}
       {context?.location && <input type="hidden" name="location" value={context.location} />}
+      {context?.requestType && <input type="hidden" name="requestType" value={context.requestType} />}
 
       <Button
         type="submit"
@@ -229,7 +232,11 @@ export default function ContactForm({
         disabled={status === "submitting"}
         className="mt-7 w-full justify-center cursor-pointer"
       >
-        {status === "submitting" ? "Sending..." : "Get My Free Estimate"}
+        {status === "submitting"
+          ? "Sending..."
+          : context?.requestType === "bid"
+            ? BID_CTA_LABEL
+            : "Get My Free Estimate"}
       </Button>
 
       {status === "error" && (

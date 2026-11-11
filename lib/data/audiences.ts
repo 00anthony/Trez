@@ -21,6 +21,12 @@ export const audiences: Audience[] = [
     slug: "commercial",
     name: "Commercial",
     enabled: true,
+    bidRequests: true,
+    seo: {
+      title: "Commercial Trade Contractor in Austin, TX",
+      description:
+        "Commercial concrete, drywall, and flooring for general contractors, property managers, and businesses in Austin and across Central Texas.",
+    },
     copy: {
       heroHeadline: "Commercial Construction & Light Build-Outs",
       heroDescription:

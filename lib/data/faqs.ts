@@ -22,7 +22,7 @@ export const faqs = [
   {
     question: "What areas do you serve?",
     answer:
-      "We serve the Greater Central Texas region, including Austin, Kyle, Buda, San Marcos, Lockhart, Dripping Springs, Wimberly, Manor, Cedar Creek, and Oak Hill.",
+      "We're based in Buda and serve the Greater Austin area — including Austin, Buda, Kyle, Round Rock, Cedar Park, Georgetown, San Marcos, Pflugerville, Leander, and Dripping Springs — along with surrounding Central Texas communities.",
   },
   {
     question: "Is there a warranty on your work?",

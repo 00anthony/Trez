@@ -13,9 +13,8 @@ const nodes = [
   { name: "Round Rock", x: 235, y: 110 },
   { name: "Pflugerville", x: 260, y: 150 },
   { name: "Georgetown", x: 220, y: 55 },
-  { name: "Temple", x: 270, y: 30 },
-  { name: "Killeen", x: 155, y: 25 },
-  { name: "Waco", x: 300, y: -20 },
+  { name: "Buda", x: 185, y: 262 },
+  { name: "Kyle", x: 172, y: 291 },
   { name: "San Marcos", x: 165, y: 320 },
 ];
 

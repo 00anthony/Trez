@@ -7,7 +7,7 @@ import ServiceHero from "../../../components/service/ServiceHero";
 import ServiceOverview from "../../../components/service/ServiceOverview";
 import RelatedProjects from "../../../components/service/RelatedProjects";
 import { audiences, services, getProjectsByService } from "../../../lib/data";
-import { getServiceContent, isServiceAudience } from "../../../lib/audience";
+import { BID_CTA_LABEL, audienceUsesBids, getServiceContent, isServiceAudience } from "../../../lib/audience";
 import { siteConfig } from "../../../lib/site-config";
 import { breadcrumbJsonLd, serviceJsonLd } from "../../../lib/structured-data";
 
@@ -62,6 +62,7 @@ export default async function AudienceServicePage({ params }: { params: Promise<
   }
 
   const content = getServiceContent(baseService, audience.slug);
+  const usesBids = audienceUsesBids(audience.slug);
   const relatedProjects = getProjectsByService(baseService.slug);
   const path = `/${audience.slug}/${baseService.slug}`;
   const jsonLd = [
@@ -89,12 +90,17 @@ export default async function AudienceServicePage({ params }: { params: Promise<
             { label: audience.name, href: `/${audience.slug}` },
             { label: content.name },
           ]}
+          ctaLabel={usesBids ? BID_CTA_LABEL : undefined}
         />
         <ServiceOverview content={content} />
         <RelatedProjects projects={relatedProjects} serviceName={content.name} />
         <Contact
           defaultService={baseService.slug}
-          context={{ sourcePage: "audience-service", service: baseService.slug }}
+          context={{
+            sourcePage: "audience-service",
+            service: baseService.slug,
+            requestType: usesBids ? "bid" : undefined,
+          }}
         />
       </main>
       <Footer />

@@ -4,11 +4,13 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Phone, Menu, X } from "lucide-react";
 import Container from "../../components/ui/Container";
 import Button from "../../components/ui/Button";
 import { siteConfig } from "../../lib/site-config";
 import { media } from "../../lib/media";
+import { BID_CTA_LABEL, pathUsesBids } from "../../lib/audience";
 
 const links = [
   { href: "/services", label: "Services" },
@@ -22,6 +24,8 @@ const links = [
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // On commercial pages the CTA asks for bids and jumps to that page's (bid-tagged) form.
+  const usesBids = pathUsesBids(usePathname());
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -71,8 +75,8 @@ export default function Nav() {
             <Phone className="h-3.5 w-3.5 text-oxblood-light" />
             {siteConfig.phone}
           </a>
-          <Button href="/contact" className="!py-3 !px-5 !text-xs">
-            Free Estimate
+          <Button href={usesBids ? "#contact" : "/contact"} className="!py-3 !px-5 !text-xs">
+            {usesBids ? BID_CTA_LABEL : "Free Estimate"}
           </Button>
         </div>
 

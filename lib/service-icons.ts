@@ -10,6 +10,7 @@ import {
   Building,
   ClipboardList,
   PaintRoller,
+  Paintbrush,
   LayoutGrid,
   Droplets,
 } from "lucide-react";
@@ -26,5 +27,6 @@ export const serviceIcons: Record<string, ComponentType<{ className?: string; st
   "custom-project": ClipboardList,
   drywall: PaintRoller,
   "interior-flooring": LayoutGrid,
+  painting: Paintbrush,
   "underground-water-and-sewer": Droplets,
 };

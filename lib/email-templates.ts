@@ -9,15 +9,18 @@ export type LeadDetails = {
   photoCount: number;
   /** Where the form was submitted from, e.g. "Service Page — Concrete Driveways". Internal-use only. */
   source?: string;
+  /** "bid" when submitted from a page that asks for bids (commercial pages). */
+  requestType?: "estimate" | "bid";
 };
 
 /** Email sent to the business (the client) with the full lead details. */
 export function clientNotificationEmail(lead: LeadDetails) {
-  const subject = `New estimate request — ${lead.name} (${lead.service})`;
+  const kind = lead.requestType === "bid" ? "bid" : "estimate";
+  const subject = `New ${kind} request — ${lead.name} (${lead.service})`;
 
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; color: #1a1a1a;">
-      <h2 style="margin-bottom: 4px;">New Estimate Request</h2>
+      <h2 style="margin-bottom: 4px;">New ${kind === "bid" ? "Bid" : "Estimate"} Request</h2>
       <p style="color: #666; margin-top: 0;">Submitted via the ${siteConfig.name} website.</p>
 
       <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
@@ -39,7 +42,7 @@ export function clientNotificationEmail(lead: LeadDetails) {
   `;
 
   const text = [
-    `New estimate request via ${siteConfig.name}`,
+    `New ${kind} request via ${siteConfig.name}`,
     ``,
     `Name: ${lead.name}`,
     `Phone: ${lead.phone}`,

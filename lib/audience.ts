@@ -1,4 +1,18 @@
 import type { AudienceSlug, Service, ServiceContent } from "./types";
+import { audiences } from "./data/audiences";
+
+export const ESTIMATE_CTA_LABEL = "Get Free Estimate";
+export const BID_CTA_LABEL = "Invite Us to Bid";
+
+/** True when this audience's pages should ask for bids instead of estimates. */
+export function audienceUsesBids(slug?: string) {
+  return audiences.some((a) => a.slug === slug && a.enabled && a.bidRequests);
+}
+
+/** Same check from a URL path, e.g. "/commercial/drywall" → commercial. */
+export function pathUsesBids(pathname: string | null) {
+  return audienceUsesBids(pathname?.split("/")[1]);
+}
 
 export function isServiceAudience(slug: string): slug is AudienceSlug {
   return slug === "residential" || slug === "commercial";

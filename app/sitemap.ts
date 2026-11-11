@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [
     { url: siteConfig.url, lastModified, changeFrequency: "weekly", priority: 1 },
     { url: `${siteConfig.url}/services`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${siteConfig.url}/services/concrete`, lastModified, changeFrequency: "monthly", priority: 0.85 },
     ...services.map((service) => ({
       url: `${siteConfig.url}/services/${service.slug}`,
       lastModified,
