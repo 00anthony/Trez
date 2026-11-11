@@ -21,7 +21,7 @@ export default function Hero() {
     siteConfig.stats[0], // Projects Completed
     {
       icon: (
-        <InsuranceLogo className=" "/>
+        <InsuranceLogo className="h-4 w-auto md:h-5" />
       ),
       value: siteConfig.stats[1].value,   // "100%"
       label: siteConfig.stats[1].label,   // "Insured"

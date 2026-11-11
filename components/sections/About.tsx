@@ -25,7 +25,7 @@ export default function About() {
       siteConfig.stats[0], // Projects Completed
       {
         icon: (
-          <InsuranceLogo className="w-auto fill-white"/>
+          <InsuranceLogo className="h-4 w-auto md:h-5" />
         ),
         value: siteConfig.stats[1].value,   // "100%"
         label: siteConfig.stats[1].label,   // "Insured"

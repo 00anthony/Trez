@@ -13,7 +13,8 @@ export const media = {
   },
   about: {
     poster: "/about/about-poster.png",
-    insuranceLogo: "/about/rps-insurance-logo.png",
+    // Light variant of public/logo/Acuity_Insurance.svg (grey wordmark recoloured for dark backgrounds).
+    insuranceLogo: "/logo/Acuity_Insurance-light.svg",
   },
   og: {
     image: "/og-image.png",

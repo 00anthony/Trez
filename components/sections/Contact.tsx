@@ -27,7 +27,7 @@ export default function Contact({
     const heroStats: HeroStat[] = [
       {
         icon: (
-          <InsuranceLogo className="h-8 w-auto fill-white"/>
+          <InsuranceLogo className="h-4 w-auto md:h-5" />
         ),
         value: siteConfig.stats[1].value,   // "100%"
         label: siteConfig.stats[1].label,   // "Insured"
