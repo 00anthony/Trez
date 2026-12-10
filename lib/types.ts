@@ -21,8 +21,6 @@ export type Service = {
   slug: string;
   /** Which audiences this service is actually offered to — drives the homepage filter and which /[audience]/[slug] pages get generated. */
   audiences: AudienceSlug[];
-  /** Surfaces this service in the homepage "Featured" filter tab. */
-  featured?: boolean;
   content: {
     default: ServiceContent;
     residential?: ServiceContent;

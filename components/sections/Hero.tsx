@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Container from "../ui/Container";
 import Button from "../ui/Button";
 import Eyebrow from "../ui/Eyebrow";
+import HeroVideo from "../ui/HeroVideo";
 import { siteConfig } from "../../lib/site-config";
 import { media } from "../../lib/media";
 import { GoogleIcon } from "../ui/GoogleIcon";
@@ -35,22 +36,8 @@ export default function Hero() {
   ];
   return (
     <section id="top" className="relative flex min-h-svh w-full items-end overflow-hidden  pt-32">
-      {/* Cinematic background: swap the <video> source for real jobsite footage.
-          poured-concrete.mp4 / drone-flyover.mp4 in /public/video/ */}
-      <div className="absolute inset-0 -z-30">
-        <video
-          className="h-full w-full object-cover opacity-[0.95] z-50 absolute inset-0"
-          autoPlay
-          muted
-          loop
-          playsInline
-          
-          poster=""
-        >
-          <source src={media.hero.default} type="video/mp4" />
-        </video>
-        
-      </div>
+      {/* Cinematic background: video + poster frame are set in lib/media.ts */}
+      <HeroVideo video={media.hero.default} className="-z-30 opacity-[0.95]" />
 
       {/* Dark gradient overlay for legibility */}
       <div className="absolute inset-0 -z-20 bg-linear-to-t from-ink via-ink/40 to-ink/10" />

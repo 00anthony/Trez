@@ -10,7 +10,7 @@ import Button from "../../components/ui/Button";
 import SectionNumber from "../../components/ui/SectionNumber";
 import SectionBackdrop from "../../components/ui/SectionBackdrop";
 import ServiceCard from "../../components/ui/ServiceCard";
-import { services } from "../../lib/data";
+import { services, featuredServiceCards, type FeaturedServiceCard } from "../../lib/data";
 import { getServiceContent } from "../../lib/audience";
 import type { AudienceSlug } from "../../lib/types";
 import { useProjectsFilter, serviceToCategory } from "../../lib/projects-filter-context";
@@ -30,13 +30,13 @@ export default function Services({
   const audience: AudienceSlug | undefined =
     lockedAudience ?? (filter === "Residential" ? "residential" : filter === "Commercial" ? "commercial" : undefined);
 
-  const visibleServices = lockedAudience
-    ? services.filter((s) => s.audiences.includes(lockedAudience))
-    : services.filter((s) => {
-        if (filter === "Featured") return s.featured;
-        if (filter === "Residential") return s.audiences.includes("residential");
-        return s.audiences.includes("commercial");
-      });
+  // "Featured" shows the general categories; the audience tabs list every specific service.
+  const showFeatured = !audience;
+  const cards: FeaturedServiceCard[] = showFeatured
+    ? featuredServiceCards
+    : services
+        .filter((s) => s.audiences.includes(audience))
+        .map((s) => ({ key: s.slug, href: `/${audience}/${s.slug}`, content: getServiceContent(s, audience) }));
 
   return (
     <section id="services" className="relative overflow-hidden bg-ink py-28 md:py-36">
@@ -74,26 +74,27 @@ export default function Services({
           </div>
         )}
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleServices.map((service, i) => {
-            const category = serviceToCategory[service.slug] ?? "All";
-            const content = getServiceContent(service, audience);
-            const href = audience ? `/${audience}/${service.slug}` : `/services/${service.slug}`;
-
-            return (
-              <ServiceCard
-                key={service.slug}
-                content={content}
-                href={href}
-                slug={service.slug}
-                index={i}
-                onSeeProjects={lockedAudience ? undefined : () => goToProjects(category)}
-              />
-            );
-          })}
+        <div
+          className={clsx(
+            "mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2",
+            showFeatured ? "lg:grid-cols-4" : "lg:grid-cols-3"
+          )}
+        >
+          {cards.map((card, i) => (
+            <ServiceCard
+              key={card.key}
+              content={card.content}
+              href={card.href}
+              slug={card.key}
+              index={i}
+              onSeeProjects={
+                lockedAudience ? undefined : () => goToProjects(serviceToCategory[card.key] ?? "All")
+              }
+            />
+          ))}
         </div>
 
-        {visibleServices.length === 0 && (
+        {cards.length === 0 && (
           <div className="mt-10 col-span-full border border-dashed border-charcoal-2 p-14 text-center">
             <p className="text-sm text-concrete/55">No services filed under this category yet.</p>
           </div>

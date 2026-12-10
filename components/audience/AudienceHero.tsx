@@ -5,6 +5,7 @@ import Container from "../ui/Container";
 import Eyebrow from "../ui/Eyebrow";
 import Button from "../ui/Button";
 import Breadcrumbs from "../ui/Breadcrumbs";
+import HeroVideo from "../ui/HeroVideo";
 import { getHeroVideo } from "../../lib/media";
 import type { Audience } from "../../lib/types";
 import { BID_CTA_LABEL, ESTIMATE_CTA_LABEL } from "../../lib/audience";
@@ -12,17 +13,7 @@ import { BID_CTA_LABEL, ESTIMATE_CTA_LABEL } from "../../lib/audience";
 export default function AudienceHero({ audience }: { audience: Audience }) {
   return (
     <section className="relative flex min-h-[70svh] w-full items-end overflow-hidden pt-32">
-      <div className="absolute inset-0 -z-30">
-        <video
-          className="h-full w-full object-cover opacity-[0.95] absolute inset-0"
-          autoPlay
-          muted
-          loop
-          playsInline
-        >
-          <source src={getHeroVideo(audience.slug)} type="video/mp4" />
-        </video>
-      </div>
+      <HeroVideo video={getHeroVideo(audience.slug)} className="-z-30 opacity-[0.95]" />
 
       <div className="absolute inset-0 -z-20 bg-linear-to-t from-ink via-ink/55 to-ink/15" />
       <div className="absolute inset-0 -z-20 bg-linear-to-r from-ink/60 via-transparent to-ink/60" />

@@ -5,6 +5,8 @@ import Container from "./Container";
 import Eyebrow from "./Eyebrow";
 import Button from "./Button";
 import Breadcrumbs, { Crumb } from "./Breadcrumbs";
+import HeroVideo, { PageHeroOverlays } from "./HeroVideo";
+import type { HeroVideoSource } from "../../lib/media";
 import { siteConfig } from "../../lib/site-config";
 
 export default function PageHero({
@@ -15,6 +17,7 @@ export default function PageHero({
   showAudienceLinks = true,
   ctaLabel = "Get Free Estimate",
   ctaHref = "#contact",
+  video,
 }: {
   eyebrow: string;
   title: string;
@@ -23,9 +26,16 @@ export default function PageHero({
   showAudienceLinks?: boolean;
   ctaLabel?: string;
   ctaHref?: string;
+  /** Optional looping background video (same treatment as ServiceHero). */
+  video?: HeroVideoSource;
 }) {
   return (
-    <section className="relative overflow-hidden bg-ink pt-36 pb-20 md:pb-28">
+    <section className="relative isolate overflow-hidden bg-ink pt-36 pb-20 md:pb-28">
+      {video && (
+        <HeroVideo video={video} className="-z-10">
+          <PageHeroOverlays />
+        </HeroVideo>
+      )}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 opacity-[0.14]"

@@ -4,7 +4,6 @@ export const services: Service[] = [
   {
     slug: "driveways",
     audiences: ["residential", "commercial"],
-    featured: true,
     content: {
       default: {
         name: "Concrete Driveways",
@@ -35,7 +34,6 @@ export const services: Service[] = [
   {
     slug: "patios",
     audiences: ["residential"],
-    featured: true,
     content: {
       default: {
         name: "Patios & Outdoor Living",
@@ -80,7 +78,6 @@ export const services: Service[] = [
   {
     slug: "foundations",
     audiences: ["residential", "commercial"],
-    featured: true,
     content: {
       default: {
         name: "Foundations",
@@ -111,7 +108,6 @@ export const services: Service[] = [
   {
     slug: "slabs",
     audiences: ["residential", "commercial"],
-    featured: true,
     content: {
       default: {
         name: "Slabs",
@@ -142,7 +138,6 @@ export const services: Service[] = [
   {
     slug: "concrete-repair",
     audiences: ["residential", "commercial"],
-    featured: false,
     content: {
       default: {
         name: "Concrete Repair",
@@ -236,7 +231,6 @@ export const services: Service[] = [
   {
     slug: "drywall",
     audiences: ["residential", "commercial"],
-    featured: true,
     content: {
       default: {
         name: "Drywall Installation & Repair",
@@ -272,7 +266,6 @@ export const services: Service[] = [
   {
     slug: "interior-flooring",
     audiences: ["residential", "commercial"],
-    featured: true,
     content: {
       default: {
         name: "Interior Flooring",
@@ -315,6 +308,7 @@ export const services: Service[] = [
         description:
           "Painting for homes and commercial spaces — surface prep, priming, and finish coats — on its own or as the final step after our drywall and remodel work.",
         bullets: ["Surface prep, patching & priming", "Walls, ceilings & trim", "Coordinated with drywall & remodel work"],
+        image: "/services/painting.webp",
         seo: {
           title: "Painting Services in Austin, TX",
           description:
@@ -327,6 +321,7 @@ export const services: Service[] = [
         description:
           "Painting for homeowners — from a single room refresh to a whole-home repaint after a remodel — with careful prep and protection of your floors and furnishings.",
         bullets: ["Surface prep, patching & priming", "Walls, ceilings & trim", "Furniture & floor protection"],
+        image: "/services/painting.webp",
       },
       commercial: {
         name: "Commercial Painting",
@@ -334,13 +329,13 @@ export const services: Service[] = [
         description:
           "Commercial painting for tenant finish-out, office, and retail spaces, scheduled to keep your project on the general contractor's timeline or around business hours.",
         bullets: ["Tenant finish-out painting", "Scheduled around business operations", "Coordinated with drywall & flooring trades"],
+        image: "/services/painting.webp",
       },
     },
   },
   {
     slug: "custom-project",
     audiences: ["residential", "commercial"],
-    featured: false,
     content: {
       default: {
         name: "Custom Project",
@@ -388,9 +383,48 @@ export const concreteOverview: ServiceContent = {
     "Driveways, patios, foundations, slabs & repair",
     "Written, itemized estimates",
   ],
+  image: "/services/concrete-driveway.webp",
   seo: {
     title: "Concrete Contractor in Austin, TX",
     description:
       "Concrete contractor in Austin, TX — driveways, patios, sidewalks, foundations, slabs, and concrete repair for homes and commercial properties. Based in Buda, serving Central Texas.",
   },
 };
+
+/** A card on the homepage "Featured" tab. */
+export type FeaturedServiceCard = {
+  /** React key and service-icons lookup. */
+  key: string;
+  href: string;
+  content: Pick<ServiceContent, "name" | "short" | "image">;
+};
+
+function defaultContent(slug: string): ServiceContent {
+  const service = services.find((s) => s.slug === slug);
+  if (!service) throw new Error(`Unknown service slug: ${slug}`);
+  return service.content.default;
+}
+
+/**
+ * General service categories for the homepage "Featured" tab. The /services
+ * directory and the Residential/Commercial tabs keep the specific services.
+ * Images match each destination page's hero.
+ */
+export const featuredServiceCards: FeaturedServiceCard[] = [
+  { key: "concrete", href: "/services/concrete", content: concreteOverview },
+  {
+    key: "drywall-framing",
+    href: "/services/drywall",
+    content: {
+      ...defaultContent("drywall"),
+      name: "Drywall & Framing",
+      short: "Framing, drywall hanging, and finishing for additions, remodels, and build-outs.",
+    },
+  },
+  { key: "painting", href: "/services/painting", content: defaultContent("painting") },
+  {
+    key: "flooring",
+    href: "/services/interior-flooring",
+    content: { ...defaultContent("interior-flooring"), name: "Flooring" },
+  },
+];

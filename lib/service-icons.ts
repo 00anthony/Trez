@@ -13,6 +13,7 @@ import {
   Paintbrush,
   LayoutGrid,
   Droplets,
+  BrickWall,
 } from "lucide-react";
 
 export const serviceIcons: Record<string, ComponentType<{ className?: string; strokeWidth?: number }>> = {
@@ -29,4 +30,8 @@ export const serviceIcons: Record<string, ComponentType<{ className?: string; st
   "interior-flooring": LayoutGrid,
   painting: Paintbrush,
   "underground-water-and-sewer": Droplets,
+  // Homepage "Featured" category cards
+  concrete: BrickWall,
+  "drywall-framing": Hammer,
+  flooring: LayoutGrid,
 };

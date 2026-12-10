@@ -17,9 +17,9 @@ export default function ServiceCard({
   index,
   onSeeProjects,
 }: {
-  content: ServiceContent;
+  content: Pick<ServiceContent, "name" | "short" | "image">;
   href: string;
-  /** Service slug — resolves the icon from the shared service-icons map. */
+  /** Key into the shared service-icons map (a service slug or a featured-card key). */
   slug: string;
   index: number;
   onSeeProjects?: () => void;

@@ -13,6 +13,7 @@ import ServiceCard from "../../../components/ui/ServiceCard";
 import { services, concreteServiceSlugs, concreteOverview, getProjectsByService } from "../../../lib/data";
 import { getServiceContent } from "../../../lib/audience";
 import { siteConfig } from "../../../lib/site-config";
+import { media } from "../../../lib/media";
 import { breadcrumbJsonLd, serviceJsonLd } from "../../../lib/structured-data";
 
 // Overview page grouping the six concrete services — targets the broad
@@ -26,7 +27,12 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { title: `${title} | ${siteConfig.name}`, description, url: path },
+  openGraph: {
+    title: `${title} | ${siteConfig.name}`,
+    description,
+    url: path,
+    images: concreteOverview.image ? [{ url: concreteOverview.image }] : undefined,
+  },
 };
 
 export default function ConcretePage() {
@@ -53,6 +59,7 @@ export default function ConcretePage() {
           eyebrow="Concrete"
           title={title}
           description={concreteOverview.description}
+          video={media.hero.default}
           breadcrumbs={[
             { label: "Home", href: "/" },
             { label: "Services", href: "/services" },

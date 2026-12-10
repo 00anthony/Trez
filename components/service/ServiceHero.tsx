@@ -5,6 +5,8 @@ import Container from "../ui/Container";
 import Eyebrow from "../ui/Eyebrow";
 import Button from "../ui/Button";
 import Breadcrumbs from "../ui/Breadcrumbs";
+import HeroVideo, { PageHeroOverlays } from "../ui/HeroVideo";
+import { media } from "../../lib/media";
 import type { ServiceContent } from "../../lib/types";
 import { ESTIMATE_CTA_LABEL } from "../../lib/audience";
 
@@ -20,14 +22,10 @@ export default function ServiceHero({
   ctaLabel?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-ink pt-36 pb-20 md:pb-28">
-      <div className="absolute inset-0 -z-20">
-        {content.image && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={content.image} alt="" className="h-full w-full object-cover opacity-40" />
-        )}
-      </div>
-      <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/85 to-ink/40" />
+    <section className="relative isolate overflow-hidden bg-ink pt-36 pb-20 md:pb-28">
+      <HeroVideo video={media.hero.default} className="-z-10">
+        <PageHeroOverlays />
+      </HeroVideo>
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 opacity-[0.14]"

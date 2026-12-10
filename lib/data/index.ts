@@ -1,6 +1,7 @@
 export type { Service, ProjectCategory, Project, ServiceArea, Audience } from "../types";
 
-export { services, concreteServiceSlugs, concreteOverview } from "./services";
+export { services, concreteServiceSlugs, concreteOverview, featuredServiceCards } from "./services";
+export type { FeaturedServiceCard } from "./services";
 export {
   projects,
   getProjectsByService,
